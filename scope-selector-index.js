@@ -193,12 +193,12 @@ function renderResult(ok, title, msg) {
 }
 
 async function applySelectedScope(event) {
-  const token = event?.auth?.accessToken;
-  const jobUUID = event?.eventArgs?.job_uuid || event?.eventArgs?.jobUUID;
+  const token = event && event.auth && event.auth.accessToken;
+  const jobUUID = (event && event.eventArgs && event.eventArgs.job_uuid) || (event && event.eventArgs && event.eventArgs.jobUUID);
   if (!token || !jobUUID) throw new Error('Missing token or job UUID');
 
-  const selectedInclusionIdx = toIndexArray(event?.eventArgs?.selected_inclusions, INCLUSIONS.length);
-  const selectedExclusionIdx = toIndexArray(event?.eventArgs?.selected_exclusions, EXCLUSIONS.length);
+  const selectedInclusionIdx = toIndexArray(event && event.eventArgs ? event.eventArgs.selected_inclusions : null, INCLUSIONS.length);
+  const selectedExclusionIdx = toIndexArray(event && event.eventArgs ? event.eventArgs.selected_exclusions : null, EXCLUSIONS.length);
 
   const selectedInclusions = selectedInclusionIdx.map(i => INCLUSIONS[i]);
   const selectedExclusions = selectedExclusionIdx.map(i => EXCLUSIONS[i]);
